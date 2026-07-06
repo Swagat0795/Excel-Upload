@@ -1,0 +1,18 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/ExcelManipulation/.vs/ExcelManipulation/config
+/ExcelManipulation/.vs/ExcelManipulation/CopilotIndices/17.13.444.19527
+/ExcelManipulation/.vs/ExcelManipulation/DesignTimeBuild
+/ExcelManipulation/.vs/ExcelManipulation/FileContentIndex
+*.v2
+*.suo
+*.json
+*.dll
+*.exe
+*.pdb
+*.obj
+
+
