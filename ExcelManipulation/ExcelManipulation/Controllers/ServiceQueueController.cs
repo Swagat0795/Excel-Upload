@@ -1,4 +1,4 @@
-﻿using ExcelManipulation.Models;
+using ExcelManipulation.Models;
 using ExcelManipulation.Services.Interface;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,11 +15,11 @@ namespace ExcelManipulation.Controllers
             _publishMessage = publishMessage;
         }
 
-        //[HttpPost]
-        //public async Task<IActionResult> AddPatient([FromBody] Patient patient)
-        //{
-        //    await _publishMessage.PublishMessageAsync(patient);
-        //    return Ok();
-        //}
+        [HttpPost]
+        public async Task<IActionResult> AddExcel([FromBody] BlobUploadMessage message)
+        {
+            await _publishMessage.PublishMessageAsync(message);
+            return Ok(message);
+        }
     }
 }

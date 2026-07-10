@@ -10,6 +10,7 @@ namespace ExcelUploadFunction.Data
         {
         }
         public DbSet<Patient> Patients { get; set; }
+        public DbSet<Customer> Customers { get; set; }
 
     }
 }

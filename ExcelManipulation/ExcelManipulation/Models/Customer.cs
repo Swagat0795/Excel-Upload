@@ -10,5 +10,6 @@
         public decimal Tds { get; set; }
         public decimal AnnualIncome { get; set; }
         public decimal MonthlyIncome { get; set;}
+        public string? Notes { get; set; }
     }
 }

@@ -45,5 +45,34 @@ namespace ExcelManipulation.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet("{id:int}/notes")]
+        public async Task<ActionResult<string>> GetCustomerNotes(int id)
+        {
+            var customer = await _dbContext.Customers.FindAsync(id);
+
+            if (customer is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(customer.Notes ?? string.Empty);
+        }
+
+        [HttpPost("{id:int}/notes")]
+        public async Task<IActionResult> UpdateCustomerNotes(int id, [FromBody] CustomerNoteUpdateRequest request)
+        {
+            var customer = await _dbContext.Customers.FindAsync(id);
+
+            if (customer is null)
+            {
+                return NotFound();
+            }
+
+            customer.Notes = request.Notes;
+            await _dbContext.SaveChangesAsync();
+
+            return Ok();
+        }
     }
 }

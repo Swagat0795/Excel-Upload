@@ -1,7 +1,9 @@
-﻿namespace ExcelManipulation.Services.Interface
+using ExcelManipulation.Models;
+
+namespace ExcelManipulation.Services.Interface
 {
     public interface IBlobStorageService
     {
-        Task<bool> UploadFileAsync(IFormFile file);
+        Task<BlobUploadMessage> UploadFileAsync(IFormFile file);
     }
 }

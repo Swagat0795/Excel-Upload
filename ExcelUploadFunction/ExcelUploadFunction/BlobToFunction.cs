@@ -11,7 +11,7 @@ public class BlobToFunction
 {
     private readonly ILogger<BlobToFunction> _logger;
     private readonly ApplicationDbContext _context;
-    
+
 
     public BlobToFunction(ILogger<BlobToFunction> logger, ApplicationDbContext context)
     {
@@ -20,7 +20,7 @@ public class BlobToFunction
     }
 
     [Function(nameof(BlobToFunction))]
-    public async Task Run([BlobTrigger("test/{name}", Connection = "BlobStorage")] Stream stream, string name)
+    public async Task Run([BlobTrigger("test/{name}", Connection = "AzureBlobStorage")] Stream stream, string name)
     {
         var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
         //using var blobStreamReader = new StreamReader(stream);

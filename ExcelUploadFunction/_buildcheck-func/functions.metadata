@@ -1,0 +1,44 @@
+[
+  {
+    "name": "BlobToFunction",
+    "scriptFile": "ExcelUploadFunction.dll",
+    "entryPoint": "ExcelUploadFunction.BlobToFunction.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "stream",
+        "direction": "In",
+        "type": "blobTrigger",
+        "path": "test/{name}",
+        "connection": "BlobStorage",
+        "properties": {
+          "supportsDeferredBinding": "True"
+        }
+      }
+    ]
+  },
+  {
+    "name": "QueueToAzure",
+    "scriptFile": "ExcelUploadFunction.dll",
+    "entryPoint": "ExcelUploadFunction.QueueToAzure.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "message",
+        "direction": "In",
+        "type": "serviceBusTrigger",
+        "dataType": "String",
+        "queueName": "test",
+        "connection": "AzureServiceBus",
+        "cardinality": "One",
+        "properties": {}
+      }
+    ]
+  }
+]

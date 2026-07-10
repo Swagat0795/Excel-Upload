@@ -1,35 +1,44 @@
-﻿using Azure.Storage.Blobs;
+using Azure.Storage.Blobs;
+using ExcelManipulation.Models;
 using ExcelManipulation.Services.Interface;
-
 
 namespace ExcelManipulation.Services
 {
     public class BlobStorageService : IBlobStorageService
     {
-        private readonly IConfiguration _config;
         private readonly BlobServiceClient _blobServiceClient;
 
-        public BlobStorageService(IConfiguration config, BlobServiceClient blobServiceClient)
+        public BlobStorageService(BlobServiceClient blobServiceClient, IPublishMessage publishMessage)
         {
-            _config = config;
             _blobServiceClient = blobServiceClient;
         }
 
-        public async Task<bool> UploadFileAsync(IFormFile file)
+        public async Task<BlobUploadMessage> UploadFileAsync(IFormFile file)
         {
-           var connectionString = _config.GetConnectionString("AzureBlobStorage");
+            const string containerName = "test";
 
-            BlobContainerClient containerClient = new BlobContainerClient(connectionString, "test");
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             await containerClient.CreateIfNotExistsAsync();
 
-              string uniqueFileName =
-            $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-            //string uniqueFileName = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-            BlobClient blobClient = containerClient.GetBlobClient(uniqueFileName);
+            var uniqueFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+            var blobClient = containerClient.GetBlobClient(uniqueFileName);
 
-            var stream = file.OpenReadStream();
+            await using var stream = file.OpenReadStream();
             await blobClient.UploadAsync(stream, overwrite: true);
-            return true;
+
+            var message = new BlobUploadMessage
+            {
+                BlobName = uniqueFileName,
+                OriginalFileName = file.FileName,
+                ContainerName = containerName,
+                ContentType = file.ContentType ?? string.Empty,
+                BlobUri = blobClient.Uri.ToString(),
+                UploadedAtUtc = DateTime.UtcNow
+            };
+
+           // await _publishMessage.PublishMessageAsync(message);
+
+            return message;
         }
     }
 }
